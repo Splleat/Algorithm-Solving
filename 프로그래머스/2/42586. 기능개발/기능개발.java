@@ -2,8 +2,6 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
-        int[] answer = {};
-        
         Queue<Integer> jobQueue = new ArrayDeque<>();
         List<Integer> results = new ArrayList<>();
         

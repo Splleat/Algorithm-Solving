@@ -8,15 +8,11 @@ class Solution {
             list.add(n);
         }
         
-        Collections.sort(list, (a, b) -> {
-            if (a == 0 || b == 0) {
-                return Integer.compare(b, a);
-            }
-            
+        Collections.sort(list, (a, b) -> {            
             String val1 = String.valueOf(a) + String.valueOf(b);
             String val2 = String.valueOf(b) + String.valueOf(a);
             
-            return Integer.compare(Integer.parseInt(val2), Integer.parseInt(val1));
+            return (val2 + val1).compareTo(val1 + val2);
         });
         
         StringBuilder sb = new StringBuilder();

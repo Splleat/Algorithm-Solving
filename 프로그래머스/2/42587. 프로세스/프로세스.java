@@ -12,19 +12,17 @@ class Solution {
             priority.offer(priorities[i]);
         }
         
-        int targetPriority = priority.poll();
-        
         while (!q.isEmpty()) {
             Process target = q.poll();
+            int targetPriority = priority.peek();
             
             if (target.priority == targetPriority) {
                 answer++;
+                priority.poll();
                 
                 if (target.number == location) {
                     return answer;
                 }
-                
-                targetPriority = priority.poll();
             } else {
                 q.offer(target);
             }

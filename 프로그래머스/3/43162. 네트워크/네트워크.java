@@ -6,6 +6,7 @@ class Solution {
         
         for (int i = 0; i < n; i++) {
             if (!visited[i]) {
+                visited[i] = true;
                 answer++;
                 dfs(computers, i, n, visited);
             }

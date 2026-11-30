@@ -2,28 +2,34 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
-        Queue<Integer> jobQueue = new ArrayDeque<>();
-        List<Integer> results = new ArrayList<>();
+        // 배포마다 몇 개의 기능?
+        Queue<Integer> queue = new ArrayDeque<>();
+        List<Integer> countList = new ArrayList<>();
         
         for (int i = 0; i < progresses.length; i++) {
-            int day = (int) Math.ceil((double) (100 - progresses[i]) / (double) speeds[i]);
+            double remain = 100 - progresses[i];
+            double speed = speeds[i];
             
-            jobQueue.offer(day);
+            int day = (int) (remain / speed);
+            
+            if (remain % speed != 0) day++;
+            
+            queue.offer(day);
         }
         
-        while (!jobQueue.isEmpty()) {
-            int next = jobQueue.poll();
+        while (!queue.isEmpty()) {
+            int day = queue.poll();
             int count = 1;
             
-            while (!jobQueue.isEmpty() && next >= jobQueue.peek()) {
+            while (!queue.isEmpty() && queue.peek() <= day) {
+                queue.poll();
                 count++;
-                jobQueue.poll();
             }
             
-            results.add(count);
+            countList.add(count);
         }
         
-        return results.stream()
+        return countList.stream()
             .mapToInt(Integer::intValue)
             .toArray();
     }

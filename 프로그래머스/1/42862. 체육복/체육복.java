@@ -2,43 +2,35 @@ import java.util.*;
 
 class Solution {
     public int solution(int n, int[] lost, int[] reserve) {
-        List<Integer> lostList = new ArrayList();
-        List<Integer> reserveList = new ArrayList();
-        int answer = n - lost.length;
+        int answer = 0;
+        
+        int[] exists = new int[n + 1];
+        
+        Arrays.fill(exists, 1);
         
         for (int l : lost) {
-            lostList.add(l);
+            exists[l]--;
         }
         
         for (int r : reserve) {
-            reserveList.add(r);
+            exists[r]++;
         }
         
-        Collections.sort(lostList);
-        Collections.sort(reserveList);
-        
-        List<Integer> duplicate = new ArrayList();
-        
-        for (int l : lostList) {
-            for (int r : reserveList) {
-                if (l == r) {
-                    answer++;
-                    duplicate.add(l);
-                    break;
+        for (int i = 1; i < n + 1; i++) {
+            if (exists[i] == 0) {
+                if (i > 1 && exists[i-1] > 1) {
+                    exists[i]++;
+                    exists[i-1]--;
+                } else if (i < n && exists[i+1] > 1) {
+                    exists[i]++;
+                    exists[i+1]--;
                 }
             }
         }
         
-        lostList.removeIf(l -> duplicate.contains(l));
-        reserveList.removeIf(r -> duplicate.contains(r));
-        
-        for (int l : lostList) {
-            for (int r : reserveList) {
-                if (r == l + 1 || r == l - 1) {
-                    answer++;
-                    reserveList.remove(Integer.valueOf(r));
-                    break;
-                }
+        for (int i = 1; i < n + 1; i++) {
+            if (exists[i] > 0) {
+                answer++;
             }
         }
         

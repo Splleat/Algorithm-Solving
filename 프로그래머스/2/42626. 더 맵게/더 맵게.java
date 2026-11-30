@@ -1,33 +1,32 @@
-import java.util.PriorityQueue;
+import java.util.*;
 
 class Solution {
     public int solution(int[] scoville, int K) {
-        PriorityQueue<Integer> heap = new PriorityQueue<>(scoville.length);
         int answer = 0;
         
-        for (int i : scoville) {
-            heap.offer(i);
+        PriorityQueue<Integer> heap = new PriorityQueue<>();
+        
+        for (int s : scoville) {
+            heap.offer(s);
         }
         
         while (true) {
-            int a = heap.poll();
-
-            if (a >= K) break;
+            int s1 = heap.poll();
+            
+            if (s1 >= K) {
+                return answer;
+            }
             
             if (heap.isEmpty()) {
                 return -1;
             }
-
-            int b = heap.poll();
-
-            int mixed = a + b * 2;
-
+            
+            int s2 = heap.poll();
+            
+            int mixed = s1 + (s2 * 2);
             heap.offer(mixed);
-
+            
             answer++;
         }
-        
-        
-        return answer;
     }
 }

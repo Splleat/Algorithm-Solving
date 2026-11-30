@@ -1,22 +1,17 @@
 class Solution {
-    public int solution(int[] numbers, int target) {
-        int answer = dfs(numbers, 0, 0, target);
-        
-        return answer;
+    public int solution(int[] numbers, int target) {   
+        return dfs(numbers, 0, 0, target);
     }
     
-    int dfs(int[] numbers, int count, int value, int target) {
-        if (count == numbers.length) {
-            if (value == target) {
-                return 1;
-            }
+    int dfs(int[] numbers, int index, int value, int target) {
+        if (index >= numbers.length) {
+            if (value == target) return 1;
             
             return 0;
         }
+        int val1 = dfs(numbers, index + 1, value + numbers[index], target);
+        int val2 = dfs(numbers, index + 1, value - numbers[index], target);
         
-        int result1 = dfs(numbers, count + 1, value + numbers[count], target);
-        int result2 = dfs(numbers, count + 1, value - numbers[count], target);
-        
-        return result1 + result2;
+        return val1 + val2;
     }
 }
